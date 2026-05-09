@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>شركة البناء الفاخر الأول | فخامة البناء وجودة الإنتاج</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* ==========================================
+           1. CSS VARIABLES (LUMINOUS LUXURY)
+        ========================================== */
+        :root {
+            --bg-body: #FDFDFD;
+            --bg-alt: #F8F9FA;
+            --primary-gold: #B8860B; /* Deep Gold */
+            --accent-gold: #D4AF37;  /* Metallic Gold */
+            --dark-text: #1A1A1A;
+            --light-text: #555555;
+            --white: #FFFFFF;
+            --glass-bg: rgba(255, 255, 255, 0.9);
+            --shadow-soft: 0 10px 30px rgba(0, 0, 0, 0.05);
+            --shadow-gold: 0 10px 20px rgba(184, 134, 11, 0.15);
+            --font-heading: 'Cairo', sans-serif;
+            --font-body: 'Tajawal', sans-serif;
+            --transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* ==========================================
+           2. GLOBAL RESET
+        ========================================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background-color: var(--bg-body);
+            color: var(--dark-text);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: var(--font-heading);
+            color: var(--dark-text);
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: var(--transition);
+        }
+
+        .container {
+            max-width: 1250px;
+            margin: 0 auto;
+            padding: 0 5%;
+        }
+
+        .gold-gradient-text {
+            background: linear-gradient(135deg, var(--primary-gold), var(--accent-gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 900;
+        }
+
+        section {
+            padding: 120px 0;
+        }
+
+        /* ==========================================
+           3. NAVIGATION (Modern Light)
+        ========================================== */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            background: var(--glass-bg);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid rgba(184, 134, 11, 0.1);
+            padding: 15px 0;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: var(--font-heading);
+            font-size: 1.4rem;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo i {
+            color: var(--primary-gold);
+            font-size: 1.8rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 3rem;
+        }
+
+        .nav-links a {
+            font-weight: 600;
+            color: var(--dark-text);
+            font-size: 1rem;
+            position: relative;
+        }
+
+        .nav-links a.active-link, .nav-links a:hover {
+            color: var(--primary-gold);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            right: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary-gold);
+            transition: var(--transition);
+        }
+
+        .nav-links a.active-link::after, .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* ==========================================
+           4. PAGE VIEW SYSTEM
+        ========================================== */
+        .page-view {
+            display: none;
+            animation: slideUp 0.8s ease-out;
+        }
+
+        .page-view.active {
+            display: block;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ==========================================
+           5. HERO SECTION (Light & Airy)
+        ========================================== */
+        .hero {
+            min-height: 90vh;
+            display: flex;
+            align-items: center;
+            background: linear-gradient(rgba(255,255,255,0.8), rgba(255,255,255,0.8)), 
+                        url('https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&q=80&w=2070') center/cover;
+            padding-top: 80px;
+            text-align: center;
+        }
+
+        .hero-content {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .hero-title {
+            font-size: 3.8rem;
+            line-height: 1.1;
+            margin-bottom: 25px;
+            color: var(--dark-text);
+        }
+
+        .hero-subtitle {
+            font-size: 1.3rem;
+            color: var(--light-text);
+            margin-bottom: 40px;
+            font-weight: 400;
+        }
+
+        .btn {
+            padding: 16px 45px;
+            border-radius: 50px;
+            font-family: var(--font-heading);
+            font-weight: 700;
+            display: inline-block;
+            cursor: pointer;
+            border: none;
+            box-shadow: var(--shadow-soft);
+        }
+
+        .btn-gold {
+            background: linear-gradient(135deg, var(--primary-gold), var(--accent-gold));
+            color: var(--white);
+            box-shadow: var(--shadow-gold);
+        }
+
+        .btn-gold:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(184, 134, 11, 0.3);
+        }
+
+        /* ==========================================
+           6. ABOUT SECTION
+        ========================================== */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 5rem;
+            align-items: center;
+        }
+
+        .about-image {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow-soft);
+        }
+
+        .about-image img {
+            width: 100%;
+            display: block;
+            filter: grayscale(20%);
+        }
+
+        .experience-badge {
+            position: absolute;
+            bottom: 30px;
+            left: 30px;
+            background: var(--white);
+            padding: 20px 30px;
+            border-radius: 15px;
+            box-shadow: var(--shadow-soft);
+            border-right: 5px solid var(--primary-gold);
+        }
+
+        .section-tag {
+            color: var(--primary-gold);
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        /* ==========================================
+           7. SERVICES CARDS
+        ========================================== */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .service-card {
+            background: var(--white);
+            padding: 50px 40px;
+            border-radius: 20px;
+            text-align: center;
+            border: 1px solid rgba(0,0,0,0.03);
+            box-shadow: var(--shadow-soft);
+            transition: var(--transition);
+        }
+
+        .service-card:hover {
+            transform: translateY(-15px);
+            border-color: var(--accent-gold);
+        }
+
+        .service-card i {
+            font-size: 3.5rem;
+            margin-bottom: 25px;
+            background: linear-gradient(135deg, var(--primary-gold), var(--accent-gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* ==========================================
+           8. CREDENTIALS (CLEAN TABLE STYLE)
+        ========================================== */
+        .credentials-box {
+            background: var(--bg-alt);
+            padding: 60px;
+            border-radius: 30px;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .cred-item {
+            background: var(--white);
+            padding: 25px;
+            border-radius: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-left: 4px solid var(--accent-gold);
+        }
+
+        .cred-item span:first-child {
+            color: var(--light-text);
+            font-size: 0.9rem;
+        }
+
+        .cred-item span:last-child {
+            font-weight: 700;
+            color: var(--dark-text);
+        }
+
+        /* ==========================================
+           9. CONTACT PAGE
+        ========================================== */
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 3rem;
+            background: var(--white);
+            border-radius: 30px;
+            overflow: hidden;
+            box-shadow: var(--shadow-soft);
+        }
+
+        .contact-sidebar {
+            background: linear-gradient(135deg, #2c3e50, #000000);
+            color: var(--white);
+            padding: 60px;
+        }
+
+        .contact-sidebar h2 { color: var(--white); margin-bottom: 30px; }
+
+        .contact-method {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .contact-method i {
+            width: 50px;
+            height: 50px;
+            background: var(--primary-gold);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+
+        .contact-main {
+            padding: 60px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        /* ==========================================
+           10. FOOTER
+        ========================================== */
+        footer {
+            background: #1A1A1A;
+            color: #888;
+            padding: 60px 0;
+            text-align: center;
+        }
+
+        footer h3 { color: var(--white); margin-bottom: 20px; }
+
+        /* ==========================================
+           11. RESPONSIVE
+        ========================================== */
+        @media (max-width: 992px) {
+            .hero-title { font-size: 2.5rem; }
+            .about-grid, .credentials-box, .contact-container { grid-template-columns: 1fr; }
+            .nav-links { display: none; } /* Simplified for mobile */
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <div class="logo" onclick="switchPage('home')">
+                <i class="fa-solid fa-compass-drafting"></i>
+                <span>البناء الفاخر <b class="gold-gradient-text">الأول</b></span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#" id="link-home" class="active-link" onclick="switchPage('home')">الرئيسية</a></li>
+                <li><a href="#" id="link-contact" onclick="switchPage('contact')">اتصل بنا</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- HOME PAGE -->
+    <main id="home" class="page-view active">
+        <!-- Hero -->
+        <section class="hero">
+            <div class="container hero-content">
+                <span class="section-tag">رواد صناعة مواد البناء في ليبيا</span>
+                <h1 class="hero-title">نحول الرؤى المعمارية إلى <span class="gold-gradient-text">واقع ملموس</span></h1>
+                <p class="hero-subtitle">نقدم أجود حلول البناء والتشييد وفق أعلى المعايير العالمية لخدمة النهضة العمرانية الوطنية.</p>
+                <div class="hero-actions">
+                    <button class="btn btn-gold" onclick="switchPage('contact')">ابدأ مشروعك معنا</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- About -->
+        <section id="about">
+            <div class="container about-grid">
+                <div class="about-image">
+                    <img src="https://images.unsplash.com/photo-1503387762-592dea58ef21?auto=format&fit=crop&q=80&w=1000" alt="Building Construction">
+                    <div class="experience-badge">
+                        <h2 class="gold-gradient-text">2021</h2>
+                        <p>تأسست بخبرات وطنية</p>
+                    </div>
+                </div>
+                <div class="about-text">
+                    <span class="section-tag">من نحن</span>
+                    <h2 style="font-size: 2.5rem; margin-bottom: 20px;">نصنع الجودة لإعمار <span class="gold-gradient-text">الوطن</span></h2>
+                    <p>تأسست شركة البناء الفاخر الأول لتصنيع مواد البناء في عام 2021 بدولة ليبيا، لتكون واحدة من الشركات الوطنية الرائدة المتخصصة في تصنيع مواد البناء.</p>
+                    <p style="margin-top: 15px; color: var(--light-text);">تتميز الشركة بقدرتها العالية على استيراد أجود المواد الخام المخصصة للإنتاج من أفضل المصادر العالمية، مما يضمن جودة المنتج النهائي ومطابقته للمعايير القياسية.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Services -->
+        <section style="background-color: var(--bg-alt);">
+            <div class="container">
+                <div style="text-align: center; margin-bottom: 60px;">
+                    <span class="section-tag">خدماتنا</span>
+                    <h2 style="font-size: 2.5rem;">حلول إنشائية <span class="gold-gradient-text">متكاملة</span></h2>
+                </div>
+                <div class="services-grid">
+                    <div class="service-card">
+                        <i class="fa-solid fa-gears"></i>
+                        <h3>التصنيع المتقدم</h3>
+                        <p>إنتاج وصناعة مواد البناء باستخدام أحدث التقنيات المعتمدة عالمياً.</p>
+                    </div>
+                    <div class="service-card">
+                        <i class="fa-solid fa-dolly"></i>
+                        <h3>التوريد اللوجستي</h3>
+                        <p>توفير المنتجات الإنشائية للمقاولين وكبرى شركات التشييد في مختلف المدن الليبية.</p>
+                    </div>
+                    <div class="service-card">
+                        <i class="fa-solid fa-city"></i>
+                        <h3>دعم الإعمار</h3>
+                        <p>نعمل كشريك استراتيجي لدعم النهضة العمرانية في ليبيا بحلول متينة واقتصادية.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Credentials -->
+        <section>
+            <div class="container">
+                <div style="text-align: center; margin-bottom: 50px;">
+                    <h2 style="font-size: 2.2rem;">البيانات <span class="gold-gradient-text">الرسمية والاعتمادات</span></h2>
+                </div>
+                <div class="credentials-box">
+                    <div class="cred-item"><span>رقم السجل التجاري</span><span>05030202421388</span></div>
+                    <div class="cred-item"><span>رقم رخصة المزاولة</span><span>36834</span></div>
+                    <div class="cred-item"><span>رقم القيد الصناعي</span><span>27/530</span></div>
+                    <div class="cred-item"><span>غرفة التجارة (الزاوية)</span><span>1137</span></div>
+                    <div class="cred-item"><span>الرقم الضريبي</span><span>4021</span></div>
+                    <div class="cred-item"><span>الشكل القانوني</span><span>شركة (ذ.م.م)</span></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- CONTACT PAGE -->
+    <main id="contact" class="page-view">
+        <section style="padding-top: 150px;">
+            <div class="container">
+                <div class="contact-container">
+                    <div class="contact-sidebar">
+                        <h2>تواصل مباشر</h2>
+                        <p style="opacity: 0.8; margin-bottom: 40px;">فريقنا جاهز للرد على استفساراتكم وتلبية احتياجات مشاريعكم الإنشائية.</p>
+                        
+                        <div class="contact-method">
+                            <i class="fa-solid fa-location-dot"></i>
+                            <div>
+                                <strong>المقر الرئيسي</strong>
+                                <p>شارع جمال عبد الناصر، الزاوية، ليبيا</p>
+                            </div>
+                        </div>
+
+                        <div class="contact-method">
+                            <i class="fa-solid fa-phone"></i>
+                            <div>
+                                <strong>أرقام الهاتف</strong>
+                                <p dir="ltr">091 893 2727</p>
+                                <p dir="ltr">091 872 1415</p>
+                            </div>
+                        </div>
+
+                        <div class="contact-method">
+                            <i class="fa-solid fa-envelope"></i>
+                            <div>
+                                <strong>البريد الإلكتروني</strong>
+                                <p>aimasdargroup@gmail.com</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="contact-main">
+                        <span class="section-tag">الإدارة العامة</span>
+                        <h2 style="margin-bottom: 20px;">السيد/ عبد الرحمن محمد سالم سركز</h2>
+                        <p style="color: var(--light-text); margin-bottom: 40px;">المدير العام لشركة البناء الفاخر الأول. نرحب بكافة طلبات التوريد والشراكات الاستراتيجية.</p>
+                        
+                        <div style="display: flex; gap: 15px;">
+                            <a href="tel:0918932727" class="btn btn-gold" style="flex: 1; text-align: center;">اتصل بنا الآن</a>
+                            <a href="mailto:aimasdargroup@gmail.com" class="btn" style="background: #eee; flex: 1; text-align: center;">ارسل ايميل</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <h3>شركة البناء الفاخر الأول</h3>
+            <p>الجودة • الموثوقية • الرؤية المستقبلية</p>
+            <hr style="margin: 30px auto; width: 100px; opacity: 0.1;">
+            <p style="font-size: 0.9rem;">جميع الحقوق محفوظة &copy; 2024 - صناعة مواد بناء ليبية بمعايير دولية</p>
+        </div>
+    </footer>
+
+    <script>
+        function switchPage(pageId) {
+            document.querySelectorAll('.page-view').forEach(p => p.classList.remove('active'));
+            document.querySelectorAll('.nav-links a').forEach(l => l.classList.remove('active-link'));
+            
+            document.getElementById(pageId).classList.add('active');
+            document.getElementById('link-' + pageId).classList.add('active-link');
+            
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
